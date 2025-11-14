@@ -1,0 +1,160 @@
+#include <stdio.h>
+int main(){
+    //tabuleiro
+    int tabuleiro [10][10] = {
+        {0,0,0,0,0,0,0,0,0,0},
+        {0,0,0,0,0,0,0,0,0,0},
+        {0,0,0,0,0,0,0,0,0,0},
+        {0,0,0,0,0,0,0,0,0,0},
+        {0,0,0,0,0,0,0,0,0,0},
+        {0,0,0,0,0,0,0,0,0,0},
+        {0,0,0,0,0,0,0,0,0,0},
+        {0,0,0,0,0,0,0,0,0,0},
+        {0,0,0,0,0,0,0,0,0,0},
+        {0,0,0,0,0,0,0,0,0,0},
+    };
+
+//matriz cone
+    int cone [5][5] ={
+        {0,0,1,0,0},
+        {0,1,1,1,0},
+        {1,1,1,1,1},
+        {1,1,1,1,1},
+        {1,1,1,1,1}
+    };
+    for(int i = 0; i < 5; i++){
+        for (int j = 0; j < 5; j++){
+            printf("%d ", cone[i][j]);
+        }
+        printf("\n");
+    }
+printf("\n");
+
+//matriz cruz
+    int cruz [5][5] ={
+        {0,0,1,0,0},
+        {0,0,1,0,0},
+        {1,1,1,1,1},
+        {0,0,1,0,0},
+        {0,0,1,0,0}
+    };
+    for(int i = 0; i < 5; i++){
+        for (int j = 0; j < 5; j++){
+            printf("%d ", cruz[i][j]);
+        }
+        printf("\n");
+    }
+printf("\n");
+
+//matriz octaedro
+    int octaedro [5][5] ={
+        {0,0,1,0,0},
+        {0,1,1,1,0},
+        {1,1,1,1,1},
+        {0,1,1,1,0},
+        {0,0,1,0,0}
+    };
+    for(int i = 0; i < 5; i++){
+        for (int j = 0; j < 5; j++){
+            printf("%d ", octaedro[i][j]);
+        }
+        printf("\n");
+    }
+printf("\n");
+
+
+
+//navios
+    int navio1 [3] = {3,3,3};
+    int navio2 [3] = {3,3,3};
+    int navio3 [3] = {3,3,3};
+    int navio4 [3] = {3,3,3};
+
+
+//posições dos navios no tabuleiro (nivel novato e aventureiro)
+//navio vertical
+tabuleiro [2][1] = navio1 [0];
+tabuleiro [3][1] = navio1 [1];
+tabuleiro [4][1] = navio1 [2];
+
+//navio horizontal
+tabuleiro [5][3] = navio2 [0];
+tabuleiro [5][4] = navio2 [1];
+tabuleiro [5][5] = navio2 [2];
+
+//navio diagonal descendo
+tabuleiro [6][0] = navio3 [0];
+tabuleiro [7][1] = navio3 [1];
+tabuleiro [8][2] = navio3 [2];
+
+//navio diagonal subindo
+tabuleiro [9][5] = navio4 [0];
+tabuleiro [8][6] = navio4 [1];
+tabuleiro [7][7] = navio4 [2];
+
+
+//escolhendo onde vai marcar no tabuleiro
+int origemLinha = 4;
+int origemColuna = 4;
+
+// escolhe qual habilidade usar (cone, cruz ou octaedro), pode trocar
+int (*habilidade)[5] = cone; 
+// para usar outra, basta trocar:
+
+// sobrepor habilidade no tabuleiro
+for (int i = 0; i < 5; i++) {
+    for (int j = 0; j < 5; j++) {
+
+        if (habilidade[i][j] == 1) {
+
+            // calcula posição correspondente no tabuleiro
+            int linha = origemLinha + (i - 2);
+            int coluna = origemColuna + (j - 2);
+
+// verifica se está dentro dos limites
+            if (linha >= 0 && linha < 10 && coluna >= 0 && coluna < 10) {
+// só marca se NÃO for navio (para não sobrescrever 3)
+                if (tabuleiro[linha][coluna] == 0) {
+                    tabuleiro[linha][coluna] = 5;
+                }
+            }
+        }
+    }
+}
+//impressão nível mestre!
+printf("\nTabuleiro com habilidade aplicada:\n");
+
+for (int linha = 0; linha < 10; linha++) {
+    for (int coluna = 0; coluna < 10; coluna++) {
+
+        if (tabuleiro[linha][coluna] == 0) printf("0 ");
+        else if (tabuleiro[linha][coluna] == 3) printf("3 ");
+        else if (tabuleiro[linha][coluna] == 5) printf("5 ");
+    }
+    printf("\n");
+}
+
+
+//consegui utilizar a mesma saida para os dois níveis, mas deixarei as duas no codigo.
+//impressão nível aventureiro ==============
+/*for (int linha = 0; linha < 10; linha ++){
+    for (int coluna = 0; coluna < 10; coluna++){
+        printf("%d ", tabuleiro [linha][coluna]);
+    }
+    printf("\n");
+}*/
+
+
+//impressão do nivel novato ================
+/*printf("Tabuleiro \n\n");
+
+for (int linha = 0; linha < 10; linha ++){
+    for (int coluna = 0; coluna < 10; coluna++){
+        printf("%d ", tabuleiro [linha][coluna]);
+    }
+    printf("\n");
+}*/
+
+
+return 0;
+}
